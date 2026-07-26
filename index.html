@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SeniorEase — plataforma acadêmica e profissional pensada para acessibilidade e autonomia digital de pessoas idosas."
+    />
+    <title>SeniorEase</title>
+    <script>
+      // Applies persisted accessibility preferences before React mounts,
+      // so the first paint already respects font size / contrast / spacing / motion.
+      ;(function () {
+        try {
+          var raw = window.localStorage.getItem('seniorease.preferences.v1')
+          if (!raw) return
+          var prefs = JSON.parse(raw)
+          var root = document.documentElement
+          if (prefs.fontScale) root.setAttribute('data-font-scale', prefs.fontScale)
+          if (prefs.contrast) root.setAttribute('data-contrast', prefs.contrast)
+          if (prefs.spacing) root.setAttribute('data-spacing', prefs.spacing)
+          if (prefs.reduceMotion) root.setAttribute('data-reduce-motion', 'true')
+        } catch (e) {
+          // Corrupted or blocked storage: fall back to defaults silently.
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

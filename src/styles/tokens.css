@@ -1,0 +1,118 @@
+/*
+  Design tokens for SeniorEase.
+  Font scale / contrast / spacing / motion are all driven by data-* attributes
+  on <html>, set by the Preferences module. Components never hardcode colors,
+  spacing or font sizes — everything reads these custom properties so a
+  preference change updates the whole app instantly, with no re-render needed
+  for pure visual tokens.
+*/
+
+:root {
+  /* ---- Font scale ---- */
+  --font-scale-multiplier: 1.2; /* medium (default) */
+  --font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+
+  /* ---- Spacing ---- */
+  --spacing-multiplier: 1; /* comfortable (default) */
+  --space-unit: calc(8px * var(--spacing-multiplier));
+  --space-xs: calc(var(--space-unit) * 0.5);
+  --space-sm: var(--space-unit);
+  --space-md: calc(var(--space-unit) * 2);
+  --space-lg: calc(var(--space-unit) * 3);
+  --space-xl: calc(var(--space-unit) * 5);
+
+  /* Minimum interactive target size — never shrinks below this, only grows. */
+  --tap-target-min: 48px;
+
+  /* ---- Motion ---- */
+  --transition-duration: 200ms;
+  --transition-easing: ease;
+
+  /* ---- Contrast palette: normal (default) ---- */
+  --color-bg: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eef1f6;
+  --color-text: #1f2430;
+  --color-text-muted: #4b5262;
+  --color-primary: #c2185b; /* FIAP brand magenta, ~5.9:1 on white — passes AA */
+  --color-primary-contrast: #ffffff;
+  --color-border: #d7d3c9;
+  --color-focus: #b45309;
+  --color-danger: #b91c1c;
+  --color-danger-contrast: #ffffff;
+  --color-success: #15803d;
+  --color-info: #0f5c8a;
+
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(31, 36, 48, 0.12);
+}
+
+/* ---- Font scale levels ---- */
+:root[data-font-scale='small'] {
+  --font-scale-multiplier: 1;
+}
+:root[data-font-scale='medium'] {
+  --font-scale-multiplier: 1.2;
+}
+:root[data-font-scale='large'] {
+  --font-scale-multiplier: 1.45;
+}
+:root[data-font-scale='x-large'] {
+  --font-scale-multiplier: 1.75;
+}
+
+/* ---- Spacing levels ---- */
+:root[data-spacing='compact'] {
+  --spacing-multiplier: 0.85;
+}
+:root[data-spacing='comfortable'] {
+  --spacing-multiplier: 1;
+}
+:root[data-spacing='spacious'] {
+  --spacing-multiplier: 1.35;
+}
+
+/* ---- Contrast levels ---- */
+:root[data-contrast='high'] {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f0f0f0;
+  --color-text: #000000;
+  --color-text-muted: #1f2430;
+  --color-primary: #8c0947; /* deeper magenta, ~9.3:1 on white — AAA */
+  --color-primary-contrast: #ffffff;
+  --color-border: #000000;
+  --color-focus: #d97706;
+  --color-danger: #7f1d1d;
+  --color-danger-contrast: #ffffff;
+  --color-success: #14532d;
+  --color-info: #0b3d91;
+  --shadow: 0 0 0 1px #000000;
+}
+
+:root[data-contrast='maximum'] {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-alt: #ffffff;
+  --color-text: #000000;
+  --color-text-muted: #000000;
+  --color-primary: #5c0530; /* very dark magenta, ~13.8:1 on white — keeps brand identity visible even at max contrast */
+  --color-primary-contrast: #ffffff;
+  --color-border: #000000;
+  --color-focus: #000000;
+  --color-danger: #8b0000;
+  --color-danger-contrast: #ffffff;
+  --color-success: #003d00;
+  --color-info: #000000;
+  --shadow: 0 0 0 2px #000000;
+}
+
+/* ---- Reduced motion (OS setting bridges the gap until prefs load, then the explicit toggle wins) ---- */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-reduce-motion='false']) {
+    --transition-duration: 0ms;
+  }
+}
+:root[data-reduce-motion='true'] {
+  --transition-duration: 0ms;
+}
